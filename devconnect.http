@@ -1,0 +1,123 @@
+//Registeration
+POST http://localhost:3000/devconnect/register
+Content-Type: application/json 
+
+{
+  "name": "itachi",
+  "email": "itachi@gmail.com",
+  "password": "654321"
+}
+###
+
+//Login
+POST http://localhost:3000/devconnect/login
+Content-Type: application/json 
+
+{
+  "email": "itachi@gmail.com",
+  "password": "654321"
+}
+
+###
+
+PUT http://localhost:3000/devconnect/profileupdate
+Content-Type: application/json 
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njg2OTI1OX0.ZQ_nTZTEAxuzkym4QExiVYyespYSM7N0YB3OY4k63AU
+
+
+###
+
+//create post
+POST http://localhost:3000/devconnect/create-post 
+Content-Type: application/json 
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njg2OTI1OX0.ZQ_nTZTEAxuzkym4QExiVYyespYSM7N0YB3OY4k63AU
+
+{
+  "title": "Well come to devconnect",
+  "content": "where all developers meet together ",
+  "tag": "nodejs",
+  "imageUrl": "https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d"
+}
+
+###
+
+//delete post
+DELETE http://localhost:3000/devconnect/posts/5
+Content-Type: application/json 
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImVtYWlsIjoibmFydXRvQGdtYWlsLmNvbSIsImlhdCI6MTc3Njc2MTMxNn0.17MxcIe0AxCUJYyO8QnkcIpdjE3sQOJ7AoAh99sE5ek
+
+### 
+
+// get profile
+GET http://localhost:3000/devconnect/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njg1NjEzMX0.F-y6UpfjHcKLLZB1lsaDM2RnB6CKZrXoFj1cyP9ObhA
+
+###
+
+// add comment to post
+POST http://localhost:3000/devconnect/2/comment
+Content-Type:application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3NjkxNTIyMX0.sLUIHtMh5KAzNLA6PC8KWoqBMp7_su305-HaPtcYZ34
+
+{
+  "comment" : "progressing day by day"
+}
+###
+
+// delete comment 
+
+DELETE http://localhost:3000/devconnect/commentdelete/1/post/2
+
+###
+
+//get particular post
+GET http://localhost:3000/devconnect/posts/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njc2ODM5MH0.-rQcmXp6UlKvxyqD85Q5T2ihPtuCOSRWX--EygA7R70
+
+###
+
+// get all posts
+GET http://localhost:3000/devconnect/posts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njc2ODM5MH0.-rQcmXp6UlKvxyqD85Q5T2ihPtuCOSRWX--EygA7R70
+
+###
+
+// save the post
+
+POST http://localhost:3000/devconnect/saveposts/:postId
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njc2ODM5MH0.-rQcmXp6UlKvxyqD85Q5T2ihPtuCOSRWX--EygA7R70
+
+###
+
+// check savedposts
+
+GET http://localhost:3000/devconnect/issaved/:postId
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njc2ODM5MH0.-rQcmXp6UlKvxyqD85Q5T2ihPtuCOSRWX--EygA7R70
+
+###
+// get all saved posts by user
+
+GET http://localhost:3000/devconnect/savedposts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njc2ODM5MH0.-rQcmXp6UlKvxyqD85Q5T2ihPtuCOSRWX--EygA7R70
+
+###
+
+// update the posts
+
+PUT http:/localhost:3000/devconnect/updatepost/10
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3NzA0MTE3NH0.5NYoqEBC0sJoRH-8AhLmiDX0fUb-e8U1OXCvLQBni58
+
+
+###
+
+// users all posts
+
+GET http://localhost:3000/devconnect/usersposts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njc2ODM5MH0.-rQcmXp6UlKvxyqD85Q5T2ihPtuCOSRWX--EygA7R70
+
+###
+
+// add likes to post
+POST http://localhost:3000/devconnect/2/like
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njc2ODM5MH0.-rQcmXp6UlKvxyqD85Q5T2ihPtuCOSRWX--EygA7R70
