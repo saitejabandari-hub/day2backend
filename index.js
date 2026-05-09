@@ -4,7 +4,6 @@ const jwt = require('jsonwebtoken')
 const app = express()
 app.use(express.json())
 const cors = require('cors')
-const e = require('cors')
 app.use(cors())
 require('dotenv').config({ path: __dirname + '/.env' })
 
@@ -89,9 +88,11 @@ await db.exec(`
   )
   `);
 
-    app.listen(3000,()=>{
-    console.log("Running server at port 3000")
-        })
+    const PORT = process.env.PORT || 3000
+
+    app.listen(PORT, () => {
+     console.log(`Running server at port ${PORT}`)
+     })
     } catch(e){
         console.log(`DB Error: ${e.message}`)
         process.exit(1)
