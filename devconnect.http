@@ -14,8 +14,8 @@ POST http://localhost:3000/devconnect/login
 Content-Type: application/json 
 
 {
-  "email": "itachi@gmail.com",
-  "password": "654321"
+  "email": "naruto@gmail.com",
+  "password": "10107"
 }
 
 ###
@@ -120,4 +120,10 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtY
 
 // add likes to post
 POST http://localhost:3000/devconnect/2/like
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiaXRhY2hpQGdtYWlsLmNvbSIsImlhdCI6MTc3Njc2ODM5MH0.-rQcmXp6UlKvxyqD85Q5T2ihPtuCOSRWX--EygA7R70
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoibmFydXRvQGdtYWlsLmNvbSIsImlhdCI6MTc3Nzc5MDk2Mn0.KOXw8nMtr9gYtQ65WlXK7nuMj0jWvkraxeqpfS6lUuY
+
+###
+
+// check liked post 
+GET http://localhost:3000/devconnect/isliked/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoibmFydXRvQGdtYWlsLmNvbSIsImlhdCI6MTc3Nzc5MDk2Mn0.KOXw8nMtr9gYtQ65WlXK7nuMj0jWvkraxeqpfS6lUuY

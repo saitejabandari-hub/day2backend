@@ -431,16 +431,36 @@ app.post("/devconnect/:postId/like",authenticateToken,async(request,response)=>{
     VALUES (?,?)
     `
   await db.run(addliketopost,[userId,postId])
-  return response.send("liked to the post")
+  return response.json({message:true})
 
   }else{
     const deleteLike = `
     DELETE FROM likes WHERE likes.liked_by = ? AND likes.post_id = ?;
     `
     await db.run(deleteLike,[userId,postId])
-    return response.send("like removed")
+    return response.json({message:false})
   }
 
+})
+
+//API for check likedposts 
+
+app.get("/devconnect/isliked/:postId",authenticateToken,async(request,response)=>{
+    const{postId}=request.params 
+    const{userId}=request.user
+
+    const checkispostliked=`
+    SELECT
+    *
+    FROM likes 
+    WHERE likes.liked_by = ? AND likes.post_id = ?
+    `
+  const result = await db.get(checkispostliked,[userId,postId])
+
+  if(result){
+    return response.status(200).json({message:true})
+  }
+  response.status(200).json({message:false})
 })
 
 //API for GET ALL POSTS
